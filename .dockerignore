@@ -1,0 +1,10 @@
+.env
+.git
+.gitignore
+__pycache__/
+*.pyc
+panel.html
+get_prices.py
+*.md
+.venv/
+venv/

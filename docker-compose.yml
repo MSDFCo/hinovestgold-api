@@ -1,0 +1,21 @@
+services:
+  goldapi:
+    build: .
+    image: gold-api:latest
+    container_name: gold-api
+    restart: unless-stopped
+    # Read secrets/config from .env (never bake them into the image).
+    env_file:
+      - .env
+    # Bind to localhost only — a reverse proxy (nginx/Caddy) handles TLS and
+    # is the sole public-facing component. Change to "5000:5000" only if you
+    # really want to expose it directly (not recommended).
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://127.0.0.1:5000/health').status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
